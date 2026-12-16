@@ -59,3 +59,20 @@ André de Oliveira França — Especialista Oracle | Desenvolvedor Back-end Sên
 [LinkedIn](https://www.linkedin.com/in/andre-o-franca) · Série **Oracle na Prática**
 
 Licença MIT.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    A[Telas APEX] --> PK[fin_pkg<br/>regras financeiras]
+    PK --> T[(Títulos e baixas)]
+    V[Views fluxo de caixa<br/>e inadimplência] --> A
+    T --> V
+    TS[Testes PL/SQL] --> PK
+```
+
+## O que este projeto demonstra
+
+- Backend financeiro completo em PL/SQL, instalável por scripts
+- Baixa parcial/total com trava de linha e cancelamento consistente
+- APEX consumindo regra pronta, sem duplicar lógica na tela
